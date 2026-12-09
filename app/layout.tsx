@@ -35,7 +35,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://debanjanray.com"),
+  metadataBase: new URL("https://www.debanjanray.com"),
   title: `${profile.name} — Portfolio`,
   description: profile.tagline,
   alternates: { canonical: "/" },
