@@ -35,8 +35,16 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://debanjanray.com"),
   title: `${profile.name} — Portfolio`,
   description: profile.tagline,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: `${profile.name} — Portfolio`,
+    description: profile.tagline,
+  },
 };
 
 export default function RootLayout({
