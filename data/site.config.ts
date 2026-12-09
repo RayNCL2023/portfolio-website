@@ -73,7 +73,6 @@ export const projects: Project[] = [
     status: "shipped",
     github:
       "https://github.com/RayNCL2023/Manchester-Fried-Chicken_IBM-Z-Datathon-2026-Project",
-    demo: "https://ibmz2026.nitlix.com",
     awards: ["#1 in EMEA", "#2 in UK"],
     media: {
       frames: frames("bedrock", 8),
