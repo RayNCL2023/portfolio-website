@@ -1,0 +1,132 @@
+.section {
+  position: relative;
+  height: 340vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.words {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  row-gap: 0.06em;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 8.4vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+// Left words end at the line, right words start at it; the gap is the
+// breathing room between the type and the mask's edge.
+.rowLeft {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: calc(50% + clamp(0.75rem, 2vw, 2.25rem));
+}
+
+.rowRight {
+  display: flex;
+  justify-content: flex-start;
+  padding-left: calc(50% + clamp(0.75rem, 2vw, 2.25rem));
+}
+
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--ink);
+  clip-path: inset(50% calc(50% - 1px) 50% calc(50% - 1px));
+  will-change: clip-path;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.82),
+    rgba(10, 10, 10, 0.12) 58%,
+    rgba(10, 10, 10, 0.28)
+  );
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: var(--shell);
+  translate: -50% 0;
+  padding: 0 var(--gutter) clamp(2rem, 7vh, 4.5rem);
+  opacity: 0;
+}
+
+.captionText {
+  margin-top: 1.1rem;
+  max-width: 44rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--display-2);
+  line-height: 0.95;
+  letter-spacing: var(--track-display);
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+// Reduced motion: a plain stacked layout, no pinning, no mask.
+.still {
+  height: auto;
+
+  .sticky {
+    position: relative;
+    height: auto;
+  }
+
+  .words {
+    position: relative;
+    padding: var(--section-y) 0 3rem;
+  }
+
+  .window {
+    position: relative;
+    height: 70svh;
+    clip-path: none;
+  }
+
+  .caption {
+    opacity: 1;
+  }
+}

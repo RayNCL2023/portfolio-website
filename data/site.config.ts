@@ -136,3 +136,35 @@ export const projects: Project[] = [
     },
   },
 ];
+
+export type Hackathon = {
+  event: string;
+  date: string;
+  project: string;
+  prizes: string[];
+};
+
+// Prizes and placings, newest last. Shown on the /lab page.
+export const hackathons: Hackathon[] = [
+  {
+    event: "IBM Z Datathon",
+    date: "2026",
+    project: "Bedrock",
+    prizes: [
+      "1st place, AI Innovation Excellence Award (EMEA)",
+      "2nd place, UK In-Person Hub",
+    ],
+  },
+  {
+    event: "Hacktoberfest Hack Day Manchester",
+    date: "Oct 2026",
+    project: "dissPICable",
+    prizes: ["Best Use of Gemma 4 (MLH)"],
+  },
+  {
+    event: "Bradford Agentic AI Hackathon",
+    date: "Oct 2026",
+    project: "Rhythm - AI Beat Studio",
+    prizes: ["Best Use of Openloft", "Applied AI Society Bradford Award"],
+  },
+];

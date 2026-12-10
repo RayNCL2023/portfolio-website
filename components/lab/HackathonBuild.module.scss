@@ -1,0 +1,255 @@
+.section {
+  position: relative;
+  height: 340vh;
+  border-top: 1px solid var(--rule);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4.5rem;
+  background: var(--paper);
+}
+
+// Everything — content, outlines and cursors — lives in one coordinate
+// space, so the board can be scaled down to fit short screens.
+.board {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 50%;
+}
+
+.heading {
+  position: relative;
+}
+
+// The ghost reserves the finished text's space; the typed copy sits on
+// top, so typing never reflows the page.
+.ghost {
+  visibility: hidden;
+}
+
+.typed {
+  position: absolute;
+  inset: 0;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.04em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.rule {
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.slot {
+  position: relative;
+}
+
+.outline {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--ink-faint);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-raised);
+  transition: box-shadow 300ms var(--ease);
+
+  &[data-held="true"] {
+    z-index: 3;
+    box-shadow: 0 1.5rem 3rem -1.25rem rgba(10, 10, 10, 0.35);
+  }
+
+  @media (min-width: 768px) {
+    gap: 1.5rem;
+  }
+}
+
+.project {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--display-3);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.prizes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.prize {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.2rem 0.35rem;
+  margin: -0.2rem -0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.star {
+  color: var(--accent);
+  font-size: 0.8em;
+}
+
+// ── Agent cursors ───────────────────────────────────────────
+.cursors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.cursorInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.1rem;
+  transform-origin: 0 0;
+  animation: hover 3.2s ease-in-out infinite;
+}
+
+.cursor:nth-child(2) .cursorInner {
+  animation-delay: -0.8s;
+}
+
+.cursor:nth-child(3) .cursorInner {
+  animation-delay: -1.6s;
+}
+
+.cursor:nth-child(4) .cursorInner {
+  animation-delay: -2.4s;
+}
+
+@keyframes hover {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0.15rem -0.2rem;
+  }
+}
+
+.arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  filter: drop-shadow(0 0.125rem 0.25rem rgba(10, 10, 10, 0.25));
+}
+
+.tag {
+  margin-top: 1rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 1.25rem;
+}
+
+.dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  flex: none;
+}
+
+.track {
+  flex: 1;
+  max-width: 10rem;
+  height: 1px;
+  margin-left: auto;
+  background: var(--rule-strong);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+// Reduced motion: the finished section, no build.
+.still {
+  height: auto;
+
+  .sticky {
+    position: relative;
+    height: auto;
+    padding: var(--section-y) 0;
+  }
+
+  .cursors,
+  .outline,
+  .caret,
+  .typed,
+  .status {
+    display: none;
+  }
+
+  .ghost {
+    visibility: visible;
+  }
+}

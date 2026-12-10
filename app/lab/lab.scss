@@ -1,0 +1,10 @@
+// Lab-only globals. Lenis drives scrolling here, so the site's CSS
+// smooth scrolling has to step aside or the two fight on anchor jumps.
+html.lenis {
+  scroll-behavior: auto;
+}
+
+// 3D stages overhang the viewport while they rotate; clip, don't scroll.
+body:has(.lab-root) {
+  overflow-x: clip;
+}
