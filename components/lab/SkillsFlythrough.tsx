@@ -67,8 +67,9 @@ export default function () {
     }
 
     // Blocks that have flown past the reading line fade out before they
-    // reach the camera; the fade relaxes as the page flattens again.
-    const lean = clamp(tilt / 24);
+    // reach the camera. On the way in the fade eases in with the tilt; on
+    // the way out passed blocks stay gone, so none peek in below the end.
+    const lean = p < 0.5 ? clamp(tilt / 24) : 1;
     blockRefs.current.forEach((block, i) => {
       if (!block) return;
       const passed = travel - (g.pivot - g.centers[i]);
